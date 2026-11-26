@@ -1,0 +1,31 @@
+# ============================================================================
+# Banco PostgreSQL do CDU01 para desenvolvimento local (opcional).
+# ----------------------------------------------------------------------------
+# Sobe o PostgreSQL já com o DDL (01) e os domínios (02) aplicados.
+# O mapeamento usa a porta 5434 no host para não conflitar com uma instalação
+# local do PostgreSQL na porta 5432 (ou outro container na 5433).
+#
+# Uso:
+#   docker compose up -d
+#   docker compose down          (para parar)
+#   docker compose down -v       (para apagar também os dados)
+# ============================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fornecedores-db
+    environment:
+      POSTGRES_DB: fornecedores
+      POSTGRES_USER: fornecedores
+      POSTGRES_PASSWORD: fornecedores
+      TZ: America/Sao_Paulo
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./dados/01_ddl_cdu01_fornecedores.sql:/docker-entrypoint-initdb.d/01_ddl.sql:ro
+      - ./dados/02_dominios_cdu01_fornecedores.sql:/docker-entrypoint-initdb.d/02_dominios.sql:ro
+      - ./dados/04_indices_busca.sql:/docker-entrypoint-initdb.d/04_indices.sql:ro
+      - fornecedores-pgdata:/var/lib/postgresql/data
+
+volumes:
+  fornecedores-pgdata:

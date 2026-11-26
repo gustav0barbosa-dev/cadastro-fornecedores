@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de Fornecedores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">E-commerce de Livros <small>Administração</small></div>
+    <div class="usuario-logado" id="usuarioLogado"></div>
+  </header>
+
+  <main>
+    <h1>Consulta de fornecedores</h1>
+    <p class="subtitulo">Localize e gerencie os fornecedores cadastrados.</p>
+
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+    <!-- 11.1 – Tela de Busca (P1.1 e P1.2) -->
+    <section class="cartao" aria-labelledby="tituloBusca">
+      <h2 id="tituloBusca">Parâmetros de busca</h2>
+      <p class="legenda-obrigatorio"><span class="obrig" aria-hidden="true">*</span> Campo obrigatório. Os demais parâmetros podem ser usados de forma combinada ou isolada.</p>
+
+      <form id="formBusca" novalidate>
+        <div class="grade">
+          <div class="campo col-3">
+            <label for="codigo">Código</label>
+            <input type="text" id="codigo" name="codigo" maxlength="10" autocomplete="off">
+          </div>
+          <div class="campo col-5">
+            <label for="razaoSocial">Razão Social</label>
+            <input type="text" id="razaoSocial" name="razaoSocial" maxlength="100" autocomplete="off">
+          </div>
+          <div class="campo col-4">
+            <label for="nomeFantasia">Nome Fantasia</label>
+            <input type="text" id="nomeFantasia" name="nomeFantasia" maxlength="60" autocomplete="off">
+          </div>
+          <div class="campo col-4">
+            <label for="cnpj">CNPJ</label>
+            <input type="text" id="cnpj" name="cnpj" maxlength="18" autocomplete="off">
+          </div>
+          <div class="campo col-4">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" maxlength="60" autocomplete="off">
+          </div>
+          <div class="campo col-2">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado"></select>
+          </div>
+          <div class="campo col-2">
+            <label for="status">Status<span class="obrig" aria-hidden="true"> *</span></label>
+            <select id="status" name="status" aria-required="true"></select>
+          </div>
+          <div class="acoes-busca">
+            <button type="submit" id="btnBuscar" class="btn btn-primario" data-permissao="FORNECEDOR_CONSULTAR">Buscar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 11.2 – Tela de Resultado da Busca (P1.3 e P2) -->
+    <section class="cartao" aria-labelledby="tituloResultado">
+      <h2 id="tituloResultado">Resultado da busca</h2>
+
+      <div class="acoes barra-acoes" role="toolbar" aria-label="Opções para o fornecedor selecionado">
+        <button type="button" id="btnNovo" class="btn btn-primario" data-permissao="FORNECEDOR_INCLUIR" disabled>Novo</button>
+        <button type="button" id="btnVisualizar" class="btn" data-permissao="FORNECEDOR_CONSULTAR" disabled>Visualizar</button>
+        <button type="button" id="btnAlterar" class="btn" data-permissao="FORNECEDOR_ALTERAR" disabled>Alterar</button>
+        <button type="button" id="btnInativar" class="btn btn-perigo" data-permissao="FORNECEDOR_INATIVAR" disabled>Inativar</button>
+        <button type="button" id="btnAtivar" class="btn" data-permissao="FORNECEDOR_ATIVAR" disabled>Ativar</button>
+      </div>
+
+      <div class="tabela-wrap">
+        <table id="tabelaResultado">
+          <caption class="sr-only">Fornecedores encontrados. Selecione um registro para habilitar as opções.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-selecao"><span class="sr-only">Selecionar</span></th>
+              <th scope="col">Código</th>
+              <th scope="col">Razão Social</th>
+              <th scope="col">Nome Fantasia</th>
+              <th scope="col">CNPJ</th>
+              <th scope="col">Cidade</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="corpoResultado"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/dominios.js"></script>
+  <script src="js/repositorio.js"></script>
+  <script src="js/busca.js"></script>
+</body>
+</html>
